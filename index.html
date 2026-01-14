@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>С Новым 2027 годом!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="theme-night">
+  <canvas id="snow"></canvas>
+
+  <main class="stage">
+    <section class="postcard" aria-label="Новогодняя открытка">
+      <div class="postcard-bg" aria-hidden="true"></div>
+      <div class="postcard-vignette" aria-hidden="true"></div>
+
+      <div class="garland" aria-hidden="true">
+        <div class="wire"></div>
+        <button class="bulb b1" aria-label="Лампочка 1"></button>
+        <button class="bulb b2" aria-label="Лампочка 2"></button>
+        <button class="bulb b3" aria-label="Лампочка 3"></button>
+        <button class="bulb b4" aria-label="Лампочка 4"></button>
+        <button class="bulb b5" aria-label="Лампочка 5"></button>
+        <button class="bulb b6" aria-label="Лампочка 6"></button>
+        <button class="bulb b7" aria-label="Лампочка 7"></button>
+        <button class="bulb b8" aria-label="Лампочка 8"></button>
+      </div>
+
+      <header class="top">
+        <div class="left">
+          <div class="small-top">С</div>
+          <h1 class="title">НОВЫМ<br/>ГОДОМ!</h1>
+          <div class="tag">До Нового 2027 года</div>
+        </div>
+
+        <div class="right">
+          <p class="to">Уважаемый(ая), <span id="personName">Гость</span>!</p>
+          <p class="wish">
+            Пусть 2027 принесёт яркие события, удачу и вдохновение.
+            Нажимай на элементы - открытка оживает ✨
+          </p>
+          <div class="note" id="cdNote">Отсчитываем время…</div>
+        </div>
+      </header>
+
+      <section class="countdown" aria-label="Таймер до 2027">
+        <div class="digits" aria-live="polite">
+          <div class="tile">
+            <div class="num" id="d">00</div>
+            <div class="lbl">дней</div>
+          </div>
+
+          <div class="colon">:</div>
+
+          <div class="tile">
+            <div class="num" id="h">00</div>
+            <div class="lbl">часов</div>
+          </div>
+
+          <div class="colon">:</div>
+
+          <div class="tile">
+            <div class="num" id="m">00</div>
+            <div class="lbl">минут</div>
+          </div>
+
+          <div class="colon">:</div>
+
+          <div class="tile">
+            <div class="num" id="s">00</div>
+            <div class="lbl">сек</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom">
+        <div class="panel">
+          <div class="block">
+            <div class="label">Имя на открытке</div>
+            <div class="row">
+              <input id="nameInput" class="input" placeholder="Например: Дмитрий" maxlength="24" />
+              <button class="btn" id="applyName">Применить</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="label">Тема оформления</div>
+            <div class="row">
+              <button class="chip is-active" data-theme="night">Ночь</button>
+              <button class="chip" data-theme="ice">Снег</button>
+              <button class="chip" data-theme="berry">Ягоды</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="label">Эффекты</div>
+            <div class="row">
+              <button class="btn soft" id="toggleLights">Гирлянда</button>
+              <button class="btn soft" id="toggleSnow">Снег</button>
+              <button class="btn soft" id="moreSnow">Снега +</button>
+              <button class="btn soft" id="lessSnow">Снега −</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="gifts" aria-label="Подарки (нажми)">
+          <button class="gift" aria-label="Подарок 1">
+            <span class="gift-ico" aria-hidden="true"></span>
+            <span class="gift-text">Нажми - сюрприз</span>
+            <span class="gift-msg">🎁 Удача в делах!</span>
+          </button>
+
+          <button class="gift" aria-label="Подарок 2">
+            <span class="gift-ico" aria-hidden="true"></span>
+            <span class="gift-text">Нажми - сюрприз</span>
+            <span class="gift-msg">🌟 Новые возможности!</span>
+          </button>
+
+          <button class="gift" aria-label="Подарок 3">
+            <span class="gift-ico" aria-hidden="true"></span>
+            <span class="gift-text">Нажми - сюрприз</span>
+            <span class="gift-msg">💛 Больше радости!</span>
+          </button>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    const elD = document.getElementById('d');
+    const elH = document.getElementById('h');
+    const elM = document.getElementById('m');
+    const elS = document.getElementById('s');
+    const cdNote = document.getElementById('cdNote');
+
+    const target = new Date(2027, 0, 1, 0, 0, 0);
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    function tick() {
+      const now = new Date();
+      let diff = target - now;
+
+      if (diff <= 0) {
+        elD.textContent = '00';
+        elH.textContent = '00';
+        elM.textContent = '00';
+        elS.textContent = '00';
+        cdNote.textContent = '2027 уже наступил! 🎉';
+        return;
+      }
+
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / 86400);
+      const hrs  = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+
+      elD.textContent = pad2(days);
+      elH.textContent = pad2(hrs);
+      elM.textContent = pad2(mins);
+      elS.textContent = pad2(secs);
+
+      cdNote.textContent = 'Почти праздник…';
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    const personName = document.getElementById('personName');
+    const nameInput = document.getElementById('nameInput');
+    document.getElementById('applyName').addEventListener('click', () => {
+      const v = nameInput.value.trim();
+      personName.textContent = v ? v : 'Гость';
+    });
+
+    const themeButtons = document.querySelectorAll('[data-theme]');
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('theme-night', 'theme-ice', 'theme-berry');
+        document.body.classList.add('theme-' + btn.dataset.theme);
+
+        themeButtons.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+
+    let lightsOn = true;
+    const bulbs = document.querySelectorAll('.bulb');
+
+    function setLightsState(on) {
+      lightsOn = on;
+      document.body.classList.toggle('lights-off', !on);
+      if (!on) bulbs.forEach(b => b.classList.add('off'));
+      if (on)  bulbs.forEach(b => b.classList.remove('off'));
+    }
+
+    document.getElementById('toggleLights').addEventListener('click', () => {
+      setLightsState(!lightsOn);
+    });
+
+    bulbs.forEach(b => {
+      b.addEventListener('click', () => {
+        b.classList.toggle('off');
+      });
+    });
+
+    document.querySelectorAll('.gift').forEach(g => {
+      g.addEventListener('click', () => {
+        g.classList.toggle('opened');
+        g.animate(
+          [{ transform: 'translateY(0)' }, { transform: 'translateY(-2px)' }, { transform: 'translateY(0)' }],
+          { duration: 220, iterations: 1 }
+        );
+      });
+    });
+
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+
+    let snowOn = true;
+    let snowCount = 140;
+    let flakes = [];
+    let rafId = null;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makeFlakes() {
+      flakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1 + Math.random() * 2.2,
+        vy: 0.7 + Math.random() * 1.8,
+        vx: -0.6 + Math.random() * 1.2,
+        wob: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+
+      for (const f of flakes) {
+        f.wob += 0.02;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.wob) * 0.25;
+
+        if (f.y > window.innerHeight + 10) {
+          f.y = -10;
+          f.x = Math.random() * window.innerWidth;
+        }
+        if (f.x < -20) f.x = window.innerWidth + 20;
+        if (f.x > window.innerWidth + 20) f.x = -20;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function startSnow() {
+      snowOn = true;
+      canvas.classList.remove('hidden');
+      makeFlakes();
+      if (rafId) cancelAnimationFrame(rafId);
+      draw();
+    }
+
+    function stopSnow() {
+      snowOn = false;
+      canvas.classList.add('hidden');
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    document.getElementById('toggleSnow').addEventListener('click', () => {
+      snowOn ? stopSnow() : startSnow();
+    });
+
+    document.getElementById('moreSnow').addEventListener('click', () => {
+      snowCount = Math.min(420, snowCount + 50);
+      if (snowOn) makeFlakes();
+    });
+
+    document.getElementById('lessSnow').addEventListener('click', () => {
+      snowCount = Math.max(50, snowCount - 50);
+      if (snowOn) makeFlakes();
+    });
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (snowOn) makeFlakes();
+    });
+
+    resize();
+    startSnow();
+  </script>
+</body>
+</html>
